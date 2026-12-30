@@ -1,0 +1,3 @@
+en:
+  label_quiet_fields_hidden: Custom fields kept out of history and e-mails
+  text_quiet_fields_hint: Custom field names or ids, one per line (or comma separated). The value is still saved; only the history entry, the update e-mail and the diff view leave it out.

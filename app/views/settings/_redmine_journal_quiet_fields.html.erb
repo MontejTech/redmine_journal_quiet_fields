@@ -1,0 +1,5 @@
+<p>
+  <label for="settings_hidden_fields"><%= l(:label_quiet_fields_hidden) %></label>
+  <%= text_area_tag 'settings[hidden_fields]', @settings['hidden_fields'], rows: 4, cols: 40, id: 'settings_hidden_fields' %>
+  <em class="info"><%= l(:text_quiet_fields_hint) %></em>
+</p>
