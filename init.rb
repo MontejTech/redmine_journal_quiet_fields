@@ -3,6 +3,9 @@
 require File.expand_path('lib/redmine_journal_quiet_fields/hidden_fields', __dir__)
 require File.expand_path('lib/redmine_journal_quiet_fields/journal_patch', __dir__)
 require File.expand_path('lib/redmine_journal_quiet_fields/journals_controller_patch', __dir__)
+require File.expand_path('lib/redmine_journal_quiet_fields/issues_helper_patch', __dir__)
+require File.expand_path('lib/redmine_journal_quiet_fields/issue_patch', __dir__)
+require File.expand_path('lib/redmine_journal_quiet_fields/mailer_scope', __dir__)
 
 Redmine::Plugin.register :redmine_journal_quiet_fields do
   name 'Redmine Journal Quiet Fields'
@@ -18,3 +21,8 @@ Journal.prepend RedmineJournalQuietFields::JournalPatch unless Journal.included_
 unless JournalsController.included_modules.include?(RedmineJournalQuietFields::JournalsControllerPatch)
   JournalsController.prepend RedmineJournalQuietFields::JournalsControllerPatch
 end
+unless IssuesHelper.included_modules.include?(RedmineJournalQuietFields::IssuesHelperPatch)
+  IssuesHelper.prepend RedmineJournalQuietFields::IssuesHelperPatch
+end
+Issue.prepend RedmineJournalQuietFields::IssuePatch unless Issue.included_modules.include?(RedmineJournalQuietFields::IssuePatch)
+Mailer.include RedmineJournalQuietFields::MailerScope unless Mailer.included_modules.include?(RedmineJournalQuietFields::MailerScope)

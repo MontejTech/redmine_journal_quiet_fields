@@ -23,6 +23,11 @@ module RedmineJournalQuietFields
       ids.uniq
     end
 
+    def names
+      i = ids
+      i.empty? ? [] : CustomField.where(id: i).pluck(:name)
+    end
+
     def hidden?(custom_field_id)
       ids.include?(custom_field_id.to_i)
     end
